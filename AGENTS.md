@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Showcase data lives in src/lib/showcase-data.ts as static constants; why: public, no backend, figures come from fixed eval snapshots.
+- Each tab is its own route (/, /eval, /writeup) with nav in src/components/SiteHeader.tsx; why: shareable URLs per section.
