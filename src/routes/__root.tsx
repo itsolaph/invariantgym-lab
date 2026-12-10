@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "../components/SiteHeader";
+import { IgDataProvider } from "../lib/ig-data";
 
 function NotFoundComponent() {
   return (
@@ -82,11 +83,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "InvariantGym — Technical Showcase" },
-      { name: "description", content: "RL environment and post-trained small model for Foundry invariant suites, scored by Gambit mutant kill rate." },
+      { title: "InvariantGym Lab — Mutation-Kill Explorer" },
+      { name: "description", content: "Interactive companion to the InvariantGym Halo ft-gemma entry: Gemma 4 26B-A4B invariant suites scored by Gambit mutant kill rate." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "InvariantGym — Technical Showcase" },
-      { property: "og:description", content: "RL environment and post-trained small model for Foundry invariant suites, scored by Gambit mutant kill rate." },
+      { property: "og:title", content: "InvariantGym Lab — Mutation-Kill Explorer" },
+      { property: "og:description", content: "Interactive companion to the InvariantGym Halo ft-gemma entry: Gemma 4 26B-A4B invariant suites scored by Gambit mutant kill rate." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
@@ -100,7 +101,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap",
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
@@ -130,14 +131,16 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <IgDataProvider>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <SiteHeader />
-      <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
+      <main className="mx-auto w-full max-w-[1280px] px-4 py-8 sm:px-6">
         <Outlet />
       </main>
-      <footer className="mx-auto w-full max-w-6xl border-t border-border px-4 py-6 font-mono text-xs text-muted-foreground sm:px-6">
-        InvariantGym · lab report · figures from fixed eval snapshots
+      <footer className="mx-auto w-full max-w-[1280px] border-t border-border px-4 py-6 font-mono text-xs text-muted-foreground sm:px-6">
+        InvariantGym Lab · White Circle Halo · ft-gemma · figures from demo/lovable_data.json
       </footer>
+      </IgDataProvider>
     </QueryClientProvider>
   );
 }
