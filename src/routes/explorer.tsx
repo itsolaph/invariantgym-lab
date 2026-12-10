@@ -53,7 +53,7 @@ const SORTS: { v: SortKey; l: string }[] = [
   { v: "id", l: "Contract ID" },
 ];
 
-const sel = "w-full border border-border bg-card px-2 py-1.5 font-mono text-xs outline-hidden focus:border-foreground";
+const sel = "w-full border border-border bg-card px-2 py-1.5 font-mono text-xs sm:h-10 sm:text-sm outline-hidden focus:border-foreground";
 
 function Explorer() {
   const { data, status } = useInvariantGymData();
@@ -95,7 +95,7 @@ function Explorer() {
   if (data.contracts.length === 0) {
     return (
       <Panel title="Explorer">
-        <p className="text-sm text-muted-foreground">
+        <p className="text-sm sm:text-[15px] text-muted-foreground">
           {status === "error" ? "The live contract bundle couldn't be reached, so the 278-contract matrix isn't available. Try reloading." : "Loading all 278 contracts from lovable_data.json…"}
         </p>
       </Panel>
@@ -106,12 +106,12 @@ function Explorer() {
     <div className="space-y-5">
       <div>
         <h1 className="text-2xl font-bold">Contract explorer</h1>
-        <p className="text-sm text-ink-2">Every evaluated contract, each arm's mean kill rate over 3 seeds. Click a row for seeds, compile counts and the seed-0 repair path.</p>
+        <p className="text-sm sm:text-[15px] text-ink-2">Every evaluated contract, each arm's mean kill rate over 3 seeds. Click a row for seeds, compile counts and the seed-0 repair path.</p>
       </div>
       <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-[auto_1fr_1fr_1fr_1.3fr]">
         <div role="group" aria-label="Split" className="flex flex-wrap border border-border">
           {SPLITS.map((s) => (
-            <button key={s} type="button"  aria-pressed={split === s} onClick={() => set({ split: s })} className={`select-none px-2.5 py-1.5 font-mono text-xs ${split === s ? "bg-foreground text-background" : "text-ink-2 hover:bg-secondary"}`}>
+            <button key={s} type="button"  aria-pressed={split === s} onClick={() => set({ split: s })} className={`select-none px-2.5 py-1.5 font-mono text-xs sm:text-sm ${split === s ? "bg-foreground text-background" : "text-ink-2 hover:bg-secondary"}`}>
               {s === "all" ? `All ${data.contracts.length}` : s === "stageE" ? `Stage E (${nE})` : `Stage F Real (${nF})`}
             </button>
           ))}
@@ -143,7 +143,7 @@ function Explorer() {
           ["W/L/T vs Prompted", `${k.vsPrompted.w}/${k.vsPrompted.l}/${k.vsPrompted.t}`, ""],
         ].map(([l, v, c]) => (
           <div key={l} className="border-b border-r border-border bg-secondary p-2.5 last:odd:col-span-2 sm:last:odd:col-span-1">
-            <div className="text-[10px] uppercase tracking-wide text-muted-foreground">{l}</div>
+            <div className="text-[11.5px] sm:text-[13px] uppercase tracking-wide text-muted-foreground">{l}</div>
             <div className={`text-lg ${c}`}>{v}</div>
           </div>
         ))}
@@ -151,7 +151,7 @@ function Explorer() {
 
       <ul className="divide-y divide-border border border-border sm:hidden">
         {rows.length === 0 ? (
-          <li className="p-4 text-center text-sm text-muted-foreground">No contracts match these filters.</li>
+          <li className="p-4 text-center text-sm sm:text-[15px] text-muted-foreground">No contracts match these filters.</li>
         ) : (
           rows.map((c) => {
             const dB = c.e2.m - c.base.m;
@@ -160,12 +160,12 @@ function Explorer() {
                 <button type="button" onClick={() => setOpen(c)} className="block w-full select-none p-3 text-left hover:bg-secondary">
                   <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-2">
                     <div className="min-w-0">
-                      <div className="truncate font-mono text-xs font-medium">{c.id}{workedIds.has(c.id) ? " ★" : ""}</div>
-                      <div className="mt-0.5 font-mono text-[10px] text-muted-foreground">{c.fam} · {c.sp === "stageE" ? "Stage E" : "Stage F"}</div>
+                      <div className="truncate font-mono text-xs sm:text-sm font-medium">{c.id}{workedIds.has(c.id) ? " ★" : ""}</div>
+                      <div className="mt-0.5 font-mono text-[11.5px] sm:text-[13px] text-muted-foreground">{c.fam} · {c.sp === "stageE" ? "Stage E" : "Stage F"}</div>
                     </div>
                     <Chip tone={dB > 0 ? "pass" : dB < 0 ? "fail" : "neutral"}>Δ {dB > 0 ? "+" : ""}{dB.toFixed(1)}</Chip>
                   </div>
-                  <div className="mt-2 grid grid-cols-3 gap-1 font-mono text-[11px] tabular">
+                  <div className="mt-2 grid grid-cols-3 gap-1 font-mono text-[11.5px] sm:text-[13px] tabular">
                     <span><span className="text-muted-foreground">Base </span>{c.base.m.toFixed(1)}</span>
                     <span><span className="text-muted-foreground">Prompt </span>{c.prompted.m.toFixed(1)}</span>
                     <span className="font-semibold"><span className="font-normal text-muted-foreground">e2 </span>{c.e2.m.toFixed(1)}</span>
@@ -178,11 +178,11 @@ function Explorer() {
       </ul>
 
       <div className="hidden overflow-x-auto border border-border sm:block">
-        <table className="w-full min-w-[820px] border-collapse font-mono text-xs tabular">
+        <table className="w-full min-w-[820px] border-collapse font-mono text-xs sm:text-sm tabular">
           <thead className="bg-secondary text-left text-muted-foreground">
             <tr>
               {["contract", "split", "family", "mut", "base", "prompted", "ck12", "e2_ep1", "DeepSeek", "Δ base", "Δ prompt"].map((h) => (
-                <th key={h} className="border-b border-border px-2 py-2 font-normal">{h}</th>
+                <th key={h} className="border-b border-border px-2 py-2 font-normal sm:px-4 sm:py-3">{h}</th>
               ))}
             </tr>
           </thead>
@@ -195,13 +195,13 @@ function Explorer() {
                 const dP = c.e2.m - c.prompted.m;
                 return (
                   <tr key={c.id} tabIndex={0} onClick={() => setOpen(c)} onKeyDown={(e) => e.key === "Enter" && setOpen(c)} className="cursor-pointer hover:bg-secondary focus:bg-secondary focus:outline-hidden">
-                    <td className="max-w-[280px] truncate border-b border-border px-2 py-1.5" title={c.id}>
+                    <td className="max-w-[280px] truncate border-b border-border px-2 py-2 sm:px-4 sm:py-3.5" title={c.id}>
                       {c.id}
                       {workedIds.has(c.id) ? <span className="ml-1 text-muted-foreground">★</span> : null}
                     </td>
-                    <td className="border-b border-border px-2 py-1.5">{c.sp === "stageE" ? "E" : "F"}</td>
-                    <td className="border-b border-border px-2 py-1.5">{c.fam}</td>
-                    <td className="border-b border-border px-2 py-1.5">{c.mut}</td>
+                    <td className="border-b border-border px-2 py-2 sm:px-4 sm:py-3.5">{c.sp === "stageE" ? "E" : "F"}</td>
+                    <td className="border-b border-border px-2 py-2 sm:px-4 sm:py-3.5">{c.fam}</td>
+                    <td className="border-b border-border px-2 py-2 sm:px-4 sm:py-3.5">{c.mut}</td>
                     <Pct v={c.base.m} />
                     <Pct v={c.prompted.m} />
                     <Pct v={c.ck12.m} />
@@ -216,7 +216,7 @@ function Explorer() {
           </tbody>
         </table>
       </div>
-      <p className="font-mono text-[11px] text-muted-foreground">★ = one of the 8 worked examples with full generated suites.</p>
+      <p className="font-mono text-[11.5px] sm:text-[13px] text-muted-foreground">★ = one of the 8 worked examples with full generated suites.</p>
 
       <Sheet open={selected !== null} onOpenChange={(o) => { if (!o) setSelected(null); }}>
         <SheetContent hideClose className="w-full overflow-y-auto sm:max-w-lg">
@@ -228,10 +228,10 @@ function Explorer() {
 }
 
 function Pct({ v, bold }: { v: number | null; bold?: boolean }) {
-  return <td className={`border-b border-border px-2 py-1.5 ${bold ? "font-semibold" : ""} ${v === 0 ? "text-muted-foreground" : ""}`}>{v === null ? "—" : v.toFixed(1)}</td>;
+  return <td className={`border-b border-border px-2 py-2 sm:px-4 sm:py-3.5 ${bold ? "font-semibold" : ""} ${v === 0 ? "text-muted-foreground" : ""}`}>{v === null ? "—" : v.toFixed(1)}</td>;
 }
 function Delta({ v }: { v: number }) {
-  return <td className={`border-b border-border px-2 py-1.5 ${v > 0 ? "text-pass" : v < 0 ? "text-fail" : "text-muted-foreground"}`}>{v > 0 ? "+" : ""}{v.toFixed(1)}</td>;
+  return <td className={`border-b border-border px-2 py-2 sm:px-4 sm:py-3.5 ${v > 0 ? "text-pass" : v < 0 ? "text-fail" : "text-muted-foreground"}`}>{v > 0 ? "+" : ""}{v.toFixed(1)}</td>;
 }
 
 function Drawer({ c, worked, onClose }: { c: ContractRow; worked: boolean; onClose: () => void }) {
@@ -239,59 +239,59 @@ function Drawer({ c, worked, onClose }: { c: ContractRow; worked: boolean; onClo
   return (
     <div className="space-y-5">
       <div className="flex justify-end">
-        <button type="button" onClick={(e) => { e.stopPropagation(); onClose(); }} className="relative z-10 select-none border border-border bg-card px-2.5 py-1 font-mono text-xs hover:border-foreground">
+        <button type="button" onClick={(e) => { e.stopPropagation(); onClose(); }} className="relative z-10 select-none border border-border bg-card px-2.5 py-1 font-mono text-xs sm:text-sm hover:border-foreground">
           Close
         </button>
       </div>
       <SheetHeader>
         <SheetTitle className="break-all font-mono text-base">{c.id}</SheetTitle>
-        <SheetDescription className="font-mono text-xs">
+        <SheetDescription className="font-mono text-xs sm:text-sm">
           {c.sp === "stageE" ? "Stage E held-out" : "Stage F real"} · {c.fam} · {c.mut} mutants
         </SheetDescription>
       </SheetHeader>
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[380px] border-collapse font-mono text-xs tabular">
+        <table className="w-full min-w-[380px] border-collapse font-mono text-xs sm:text-sm tabular">
           <thead className="text-left text-muted-foreground">
-            <tr>{["arm", "s0", "s1", "s2", "mean", "valid", "comp", "turns"].map((h) => <th key={h} className="border-b border-border py-1.5 pr-2 font-normal">{h}</th>)}</tr>
+            <tr>{["arm", "s0", "s1", "s2", "mean", "valid", "comp", "turns"].map((h) => <th key={h} className="border-b border-border py-2 pr-2 sm:py-3.5 sm:pr-4 font-normal">{h}</th>)}</tr>
           </thead>
           <tbody>
             {arms.map(([n, a]) => (
               <tr key={n}>
-                <td className="border-b border-border py-1.5 pr-2">{n}</td>
+                <td className="border-b border-border py-2 pr-2 sm:py-3.5 sm:pr-4">{n}</td>
                 {[0, 1, 2].map((i) => {
                   const v = a.k[i] ?? 0;
-                  return <td key={i} className={`border-b border-border py-1.5 pr-2 ${v > 0 ? "text-pass" : "text-fail"}`}>{v.toFixed(1)}</td>;
+                  return <td key={i} className={`border-b border-border py-2 pr-2 sm:py-3.5 sm:pr-4 ${v > 0 ? "text-pass" : "text-fail"}`}>{v.toFixed(1)}</td>;
                 })}
-                <td className="border-b border-border py-1.5 pr-2 font-semibold">{a.m.toFixed(1)}</td>
-                <td className="border-b border-border py-1.5 pr-2">{a.v}/3</td>
-                <td className="border-b border-border py-1.5 pr-2">{a.c}/3</td>
-                <td className="border-b border-border py-1.5 pr-2">{a.t.toFixed(1)}</td>
+                <td className="border-b border-border py-2 pr-2 sm:py-3.5 sm:pr-4 font-semibold">{a.m.toFixed(1)}</td>
+                <td className="border-b border-border py-2 pr-2 sm:py-3.5 sm:pr-4">{a.v}/3</td>
+                <td className="border-b border-border py-2 pr-2 sm:py-3.5 sm:pr-4">{a.c}/3</td>
+                <td className="border-b border-border py-2 pr-2 sm:py-3.5 sm:pr-4">{a.t.toFixed(1)}</td>
               </tr>
             ))}
             {c.ds ? (
               <tr className="text-frontier">
-                <td className="border-b border-border py-1.5 pr-2">DeepSeek V4 Pro</td>
-                <td className="border-b border-border py-1.5 pr-2" colSpan={3}>1 seed</td>
-                <td className="border-b border-border py-1.5 pr-2 font-semibold">{c.ds.m.toFixed(1)}</td>
-                <td className="border-b border-border py-1.5 pr-2">{c.ds.v}/1</td>
-                <td className="border-b border-border py-1.5 pr-2">{c.ds.c}/1</td>
-                <td className="border-b border-border py-1.5 pr-2">{c.ds.t}</td>
+                <td className="border-b border-border py-2 pr-2 sm:py-3.5 sm:pr-4">DeepSeek V4 Pro</td>
+                <td className="border-b border-border py-2 pr-2 sm:py-3.5 sm:pr-4" colSpan={3}>1 seed</td>
+                <td className="border-b border-border py-2 pr-2 sm:py-3.5 sm:pr-4 font-semibold">{c.ds.m.toFixed(1)}</td>
+                <td className="border-b border-border py-2 pr-2 sm:py-3.5 sm:pr-4">{c.ds.v}/1</td>
+                <td className="border-b border-border py-2 pr-2 sm:py-3.5 sm:pr-4">{c.ds.c}/1</td>
+                <td className="border-b border-border py-2 pr-2 sm:py-3.5 sm:pr-4">{c.ds.t}</td>
               </tr>
             ) : null}
           </tbody>
         </table>
       </div>
       <div className="space-y-2">
-        <h3 className="text-xs font-semibold uppercase tracking-wide text-ink-2">Seed-0 repair path</h3>
+        <h3 className="text-xs sm:text-sm font-semibold uppercase tracking-wide text-ink-2">Seed-0 repair path</h3>
         {[...arms, ...(c.ds ? ([["DeepSeek V4 Pro", c.ds]] as const) : [])].map(([n, a]) => (
           <div key={n} className="grid gap-1 sm:grid-cols-[110px_minmax(0,1fr)] sm:items-center">
-            <span className="text-xs">{n}</span>
+            <span className="text-xs sm:text-sm">{n}</span>
             {a.st0.length ? <StageStepper stages={a.st0} passed={a.st0.at(-1) === "graded"} /> : <Chip tone="neutral">no trajectory</Chip>}
           </div>
         ))}
       </div>
       {worked ? (
-        <Link to="/diffs" search={{ ex: c.id }} className="inline-block border border-foreground bg-foreground px-3 py-1.5 text-sm font-medium text-background">
+        <Link to="/diffs" search={{ ex: c.id }} className="inline-block border border-foreground bg-foreground px-4 py-2 text-sm sm:px-5 sm:py-2.5 sm:text-[15px] font-medium text-background">
           Inspect Generated Solidity Suites →
         </Link>
       ) : null}

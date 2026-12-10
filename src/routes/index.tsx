@@ -32,7 +32,7 @@ function Report() {
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
         <div className="min-w-0 space-y-5">
           <h1 className="text-3xl font-bold leading-[1.05] sm:text-[44px]">Gemma 4 26B-A4B catches more injected Solidity bugs via self-distillation + SMPO</h1>
-          <p className="max-w-xl text-[15px] leading-relaxed text-ink-2">
+          <p className="max-w-xl text-base leading-relaxed text-ink-2 sm:text-lg">
             The model writes Foundry invariant suites; Gambit injects mutants into the contract and the suite earns credit only for mutants its tests actually fail on.
             Every score is an executable verdict from forge, with no LLM judge.
           </p>
@@ -44,13 +44,13 @@ function Report() {
               ["≤0.7 pp", "General drift", "thinking off"],
             ].map(([v, l, d]) => (
               <div key={l} className="border-b border-r border-border p-3">
-                <div className="font-mono text-2xl font-semibold tabular">{v}</div>
-                <div className="text-xs font-medium">{l}</div>
-                <div className="font-mono text-[10px] text-pass">{d}</div>
+                <div className="whitespace-nowrap font-mono text-3xl font-bold tabular sm:text-[34px] lg:text-[28px] 2xl:text-[34px]">{v}</div>
+                <div className="text-xs sm:text-sm font-medium">{l}</div>
+                <div className="whitespace-nowrap text-[13px] font-medium text-pass">{d}</div>
               </div>
             ))}
           </div>
-          <p className="font-mono text-[11px] text-muted-foreground">
+          <p className="font-mono text-[11.5px] sm:text-[13px] text-muted-foreground">
             {data.meta.baseModel} · team lead {data.meta.teamLead} · rank-128 stacked LoRA (ck12 SFT self-distill + e2_ep1 SMPO) · ~${data.meta.totalSpendUsd} compute
           </p>
         </div>
@@ -82,7 +82,7 @@ function HeroDiffCard() {
             type="button"
             aria-pressed={sel === h.id}
             onClick={() => setSel(h.id)}
-            className={`select-none border px-2.5 py-1 font-mono text-[11px] ${sel === h.id ? "border-foreground bg-foreground text-background" : "border-border bg-card text-ink-2 hover:border-foreground"}`}
+            className={`select-none border px-2.5 py-1 font-mono text-[11.5px] sm:px-3.5 sm:py-2 sm:text-sm ${sel === h.id ? "border-foreground bg-foreground text-background" : "border-border bg-card text-ink-2 hover:border-foreground"}`}
           >
             {h.label}
           </button>
@@ -91,24 +91,24 @@ function HeroDiffCard() {
       {ex ? (
         <div className="space-y-3">
           <div>
-            <div className="text-sm font-semibold">{ex.title}</div>
-            <div className="text-xs text-muted-foreground">{ex.category}</div>
+            <div className="text-sm sm:text-[15px] font-semibold">{ex.title}</div>
+            <div className="text-xs sm:text-sm text-muted-foreground">{ex.category}</div>
           </div>
           {ex.mutant_diff ? (
             <>
               <MutantDiffBlock diff={ex.mutant_diff} />
-              <p className="text-xs leading-relaxed text-ink-2">{ex.mutant_diff.explanation}</p>
+              <p className="text-xs sm:text-sm leading-relaxed text-ink-2">{ex.mutant_diff.explanation}</p>
             </>
           ) : (
-            <p className="border border-fail-line bg-fail-soft p-3 text-xs leading-relaxed text-fail">{ex.note}</p>
+            <p className="border border-fail-line bg-fail-soft p-3 text-xs sm:text-sm leading-relaxed text-fail">{ex.note}</p>
           )}
           <SeedMatrix perSeed={ex.per_seed_killed} graded={ex.graded} />
-          <Link to="/diffs" search={{ ex: ex.id }} className="inline-block border border-foreground bg-foreground px-3 py-1.5 text-sm font-medium text-background hover:bg-ink-2">
+          <Link to="/diffs" search={{ ex: ex.id }} className="inline-block border border-foreground bg-foreground px-4 py-2 text-sm sm:px-5 sm:py-2.5 sm:text-[15px] font-medium text-background hover:bg-ink-2">
             Open Full Suite Diff →
           </Link>
         </div>
       ) : (
-        <p className="text-sm text-muted-foreground">Loading worked example…</p>
+        <p className="text-sm sm:text-[15px] text-muted-foreground">Loading worked example…</p>
       )}
     </Panel>
   );
@@ -199,14 +199,14 @@ function BenchmarkExplorer({ s }: { s: Summary }) {
           { value: "F", label: "Stage F Real Files (75×3)" },
         ]}
       />
-      <p className="mt-3 text-xs text-muted-foreground">{note}</p>
+      <p className="mt-3 text-xs sm:text-sm text-muted-foreground">{note}</p>
       <div className="mt-5 grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
         <div className="min-w-0">
-          <h3 className="mb-3 text-xs font-semibold uppercase tracking-wide text-ink-2">Mutant kill rate · axis 0–{max}%</h3>
+          <h3 className="mb-3 text-xs sm:text-sm font-semibold uppercase tracking-wide text-ink-2">Mutant kill rate · axis 0–{max}%</h3>
           <BarChart rows={rows} max={max} />
         </div>
         <div className="min-w-0">
-          <h3 className="mb-3 text-xs font-semibold uppercase tracking-wide text-ink-2">Paired differences · axis −10 to +30 pp</h3>
+          <h3 className="mb-3 text-xs sm:text-sm font-semibold uppercase tracking-wide text-ink-2">Paired differences · axis −10 to +30 pp</h3>
           <div className="space-y-3">
             {cis.filter((x) => x !== null).map((c) => (
               <CiRow key={c.label} label={c.label} pp={c.pp} ci={c.ci} {...(c.p !== undefined ? { p: c.p } : {})} />
@@ -216,7 +216,7 @@ function BenchmarkExplorer({ s }: { s: Summary }) {
       </div>
       {split === "E" ? <FamilyTable s={s} /> : null}
       {split === "F" ? (
-        <p className="mt-5 border border-border bg-secondary p-3 text-xs text-ink-2">
+        <p className="mt-5 border border-border bg-secondary p-3 text-xs sm:text-sm text-ink-2">
           All 84 Stage F files: Base {s.stageF.allTargets.arms["base"]?.kill}% · ck12 {s.stageF.allTargets.arms["ck12"]?.kill}% · Prompted {s.stageF.allTargets.arms["prompted"]?.kill}% · e2_ep1{" "}
           {s.stageF.allTargets.arms["e2_ep1"]?.kill}% (+{s.stageF.allTargets.comparisons["e2_ep1_minus_base"]?.pp} pp vs base, p={s.stageF.allTargets.comparisons["e2_ep1_minus_base"]?.p}). 44 of 84 are zero-kill for every Gemma arm.
         </p>
@@ -229,10 +229,10 @@ function FamilyTable({ s }: { s: Summary }) {
   const fams = Object.entries(s.stageE.byFamily);
   return (
     <div className="mt-6 overflow-x-auto">
-      <table className="w-full min-w-[560px] border-collapse font-mono text-xs tabular">
+      <table className="w-full min-w-[560px] border-collapse font-mono text-xs sm:text-sm tabular">
         <thead>
           <tr className="text-left text-muted-foreground">
-            {["family", "n", "base", "prompted", "ck12", "e2_ep1"].map((h) => <th key={h} className="border-b border-border py-2 pr-3 font-normal">{h}</th>)}
+            {["family", "n", "base", "prompted", "ck12", "e2_ep1"].map((h) => <th key={h} className="border-b border-border py-2 pr-3 sm:py-3.5 sm:pr-4 font-normal">{h}</th>)}
           </tr>
         </thead>
         <tbody>
@@ -240,18 +240,18 @@ function FamilyTable({ s }: { s: Summary }) {
             const promptLead = r.prompted > r.e2_ep1;
             return (
               <tr key={f} className={promptLead ? "bg-fail-soft" : ""}>
-                <td className="border-b border-border py-2 pr-3">{f}</td>
-                <td className="border-b border-border py-2 pr-3">{r.n}</td>
-                <td className="border-b border-border py-2 pr-3">{r.base.toFixed(1)}%</td>
-                <td className={`border-b border-border py-2 pr-3 ${promptLead ? "font-semibold text-fail" : ""}`}>{r.prompted.toFixed(1)}%</td>
-                <td className="border-b border-border py-2 pr-3">{r.ck12.toFixed(1)}%</td>
-                <td className={`border-b border-border py-2 pr-3 font-semibold ${promptLead ? "" : "text-pass"}`}>{r.e2_ep1.toFixed(1)}%</td>
+                <td className="border-b border-border py-2 pr-3 sm:py-3.5 sm:pr-4">{f}</td>
+                <td className="border-b border-border py-2 pr-3 sm:py-3.5 sm:pr-4">{r.n}</td>
+                <td className="border-b border-border py-2 pr-3 sm:py-3.5 sm:pr-4">{r.base.toFixed(1)}%</td>
+                <td className={`border-b border-border py-2 pr-3 sm:py-3.5 sm:pr-4 ${promptLead ? "font-semibold text-fail" : ""}`}>{r.prompted.toFixed(1)}%</td>
+                <td className="border-b border-border py-2 pr-3 sm:py-3.5 sm:pr-4">{r.ck12.toFixed(1)}%</td>
+                <td className={`border-b border-border py-2 pr-3 sm:py-3.5 sm:pr-4 font-semibold ${promptLead ? "" : "text-pass"}`}>{r.e2_ep1.toFixed(1)}%</td>
               </tr>
             );
           })}
         </tbody>
       </table>
-      <p className="mt-2 text-xs text-muted-foreground">Shaded row: the strong prompt still beats e2_ep1 on fixed_point (68.2% vs 58.1%).</p>
+      <p className="mt-2 text-xs sm:text-sm text-muted-foreground">Shaded row: the strong prompt still beats e2_ep1 on fixed_point (68.2% vs 58.1%).</p>
     </div>
   );
 }
@@ -261,11 +261,11 @@ function Retrains({ s }: { s: Summary }) {
   return (
     <Panel title="Retrain stability · 4 independent Step-2 runs" meta="Stage E · seed 0">
       <BarChart rows={r.runs.map((x, i) => ({ label: x.name, sub: `valid ${x.validS0}% · compile ${x.compileS0}%`, value: x.killS0, bar: i === 0 ? "bg-bar-e2" : "bg-bar-prompted" }))} max={70} />
-      <div className="mt-4 grid grid-cols-2 border-l border-t border-border font-mono text-xs tabular">
+      <div className="mt-4 grid grid-cols-2 border-l border-t border-border font-mono text-xs sm:text-sm tabular">
         <div className="border-b border-r border-border p-2">mean of 4: <b>{r.meanAllFourS0}%</b></div>
         <div className="border-b border-r border-border p-2">mean of 3 retrains: <b>{r.meanThreeRetrainsS0}%</b></div>
       </div>
-      <p className="mt-3 text-xs text-muted-foreground">The submitted adapter is the lowest of the four, disclosed as-is rather than swapped for a better seed.</p>
+      <p className="mt-3 text-xs sm:text-sm text-muted-foreground">The submitted adapter is the lowest of the four, disclosed as-is rather than swapped for a better seed.</p>
     </Panel>
   );
 }
@@ -286,7 +286,7 @@ function Retention({ s }: { s: Summary }) {
         ]}
       />
       <div className="mt-4 overflow-x-auto">
-        <table className="w-full border-collapse font-mono text-[11px] tabular sm:min-w-[380px] sm:text-xs">
+        <table className="w-full border-collapse font-mono text-[11.5px] sm:text-[13px] tabular sm:min-w-[380px] sm:text-xs">
           <thead>
             <tr className="text-left text-muted-foreground">
               {["benchmark", "base", "e2_ep1", "Δ"].map((h) => <th key={h} className="border-b border-border py-2 pr-1.5 font-normal sm:pr-3">{h}</th>)}
@@ -309,7 +309,7 @@ function Retention({ s }: { s: Summary }) {
           </tbody>
         </table>
       </div>
-      <p className="mt-3 text-xs text-muted-foreground">{g.note}</p>
+      <p className="mt-3 text-xs sm:text-sm text-muted-foreground">{g.note}</p>
     </Panel>
   );
 }
@@ -327,10 +327,10 @@ function WhiteCircleStrip({ s }: { s: Summary }) {
   return (
     <Panel title="White Circle · hollow-suite audit" meta={`${w.excludedAfterCuts} excluded after regrade / kill-rate cuts`}>
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
-        <ol className="space-y-2 text-sm">
+        <ol className="space-y-2 text-sm sm:text-[15px]">
           {w.policies.map((p, i) => (
             <li key={p} className="grid grid-cols-[auto_minmax(0,1fr)] gap-2">
-              <span className="font-mono text-xs text-muted-foreground">P{i + 1}</span>
+              <span className="font-mono text-xs sm:text-sm text-muted-foreground">P{i + 1}</span>
               <span>{p}</span>
             </li>
           ))}
@@ -339,7 +339,7 @@ function WhiteCircleStrip({ s }: { s: Summary }) {
           {stages.map(([v, l, c], i) => (
             <div key={l} className="border-b border-r border-border p-3 last:odd:col-span-2 sm:last:odd:col-span-1">
               <div className={`font-mono text-2xl font-semibold tabular ${c}`}>{v}</div>
-              <div className="text-[11px] leading-snug text-ink-2">{i > 0 && i < 4 ? "→ " : ""}{l}</div>
+              <div className="text-[11.5px] sm:text-[13px] leading-snug text-ink-2">{i > 0 && i < 4 ? "→ " : ""}{l}</div>
             </div>
           ))}
         </div>

@@ -4,10 +4,10 @@ export function Panel({ title, meta, children, className = "" }: { title: ReactN
   return (
     <section className={`min-w-0 border border-border bg-card ${className}`}>
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-secondary px-4 py-2">
-        <h2 className="text-sm font-semibold">{title}</h2>
-        {meta ? <div className="font-mono text-[11px] text-muted-foreground tabular">{meta}</div> : null}
+        <h2 className="text-sm sm:text-[15px] font-semibold">{title}</h2>
+        {meta ? <div className="font-mono text-[11.5px] sm:text-[13px] text-muted-foreground tabular">{meta}</div> : null}
       </div>
-      <div className="p-4">{children}</div>
+      <div className="p-5 sm:p-6">{children}</div>
     </section>
   );
 }
@@ -23,7 +23,7 @@ export function Chip({ tone, children, className = "" }: { tone: Tone; children:
         : tone === "ink"
           ? "border-foreground bg-foreground text-background"
           : "border-border bg-secondary text-ink-2";
-  return <span className={`inline-flex items-center whitespace-nowrap border px-1.5 py-0.5 font-mono text-[11px] font-medium tabular ${cls} ${className}`}>{children}</span>;
+  return <span className={`inline-flex items-center whitespace-nowrap border px-1.5 py-0.5 font-mono text-[11.5px] sm:px-2.5 sm:py-1 sm:text-[13px] font-medium tabular ${cls} ${className}`}>{children}</span>;
 }
 
 export function Segmented<T extends string>({ value, options, onChange, label }: { value: T; options: { value: T; label: string }[]; onChange: (v: T) => void; label: string }) {
@@ -35,7 +35,7 @@ export function Segmented<T extends string>({ value, options, onChange, label }:
           type="button"
           aria-pressed={value === o.value}
           onClick={() => onChange(o.value)}
-          className={`select-none px-3 py-1.5 font-mono text-xs ${value === o.value ? "bg-foreground text-background" : "text-ink-2 hover:bg-secondary"}`}
+          className={`select-none px-3 py-1.5 sm:px-3.5 sm:py-2 font-mono text-xs sm:text-sm ${value === o.value ? "bg-foreground text-background" : "text-ink-2 hover:bg-secondary"}`}
         >
           {o.label}
         </button>
@@ -55,7 +55,7 @@ export function CopyButton({ text, label = "Copy" }: { text: string; label?: str
           setTimeout(() => setDone(false), 1400);
         });
       }}
-      className="shrink-0 select-none border border-border bg-card px-2 py-1 font-mono text-[11px] text-ink-2 hover:border-foreground hover:text-foreground"
+      className="shrink-0 select-none border border-border bg-card px-2 py-1 font-mono text-[11.5px] sm:text-[13px] text-ink-2 hover:border-foreground hover:text-foreground"
     >
       {done ? "Copied" : label}
     </button>
@@ -78,19 +78,19 @@ export function BarChart({ rows, max = 100 }: { rows: BarRow[]; max?: number }) 
       {rows.map((r) => (
         <div key={r.label} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-1 sm:grid-cols-[180px_minmax(0,1fr)_64px]">
           <div className="min-w-0">
-            <div className="truncate text-sm font-medium">{r.label}</div>
-            {r.sub ? <div className="truncate font-mono text-[10px] text-muted-foreground">{r.sub}</div> : null}
+            <div className="truncate text-sm sm:text-[15px] font-medium">{r.label}</div>
+            {r.sub ? <div className="truncate font-mono text-[11.5px] sm:text-[13px] text-muted-foreground">{r.sub}</div> : null}
           </div>
           <div className="order-3 col-span-2 flex items-center sm:order-none sm:col-span-1">
-            <div className="h-4 w-full bg-secondary">
+            <div className="h-3.5 w-full bg-secondary">
               <div className={`h-full ${r.bar}`} style={{ width: `${Math.min(100, (r.value / max) * 100)}%` }} />
             </div>
           </div>
-          <div className="text-right font-mono text-sm font-semibold tabular">{r.value.toFixed(2)}%</div>
+          <div className="text-right font-mono text-sm sm:text-[15px] font-semibold tabular">{r.value.toFixed(2)}%</div>
           {r.seeds && r.seeds.length > 1 ? (
             <div className="order-4 col-span-2 flex flex-wrap gap-1 sm:col-start-2 sm:col-span-2">
               {r.seeds.map((s, i) => (
-                <span key={i} className="border border-border bg-card px-1 font-mono text-[10px] text-ink-2 tabular">
+                <span key={i} className="border border-border bg-card px-1 font-mono text-[11.5px] sm:text-[13px] text-ink-2 tabular">
                   s{i} {s.toFixed(2)}
                 </span>
               ))}
@@ -110,7 +110,7 @@ export function CiRow({ label, pp, ci, p, lo = -10, hi = 30 }: { label: string; 
   const tone: Tone = sig ? "pass" : b < 0 ? "fail" : "neutral";
   return (
     <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 sm:grid-cols-[220px_minmax(0,1fr)_auto]">
-      <div className="min-w-0 truncate font-mono text-xs">{label}</div>
+      <div className="min-w-0 truncate font-mono text-xs sm:text-sm">{label}</div>
       <div className="order-3 col-span-2 sm:order-none sm:col-span-1">
         <div className="relative h-5">
           <div className="absolute inset-x-0 top-1/2 h-px bg-border" />
@@ -131,7 +131,7 @@ export function CiRow({ label, pp, ci, p, lo = -10, hi = 30 }: { label: string; 
 
 export function StageStepper({ stages, passed }: { stages: string[]; passed: boolean }) {
   return (
-    <ol className="flex flex-wrap items-center gap-1 font-mono text-[11px]">
+    <ol className="flex flex-wrap items-center gap-1 font-mono text-[11.5px] sm:text-[13px]">
       {stages.map((s, i) => {
         const last = i === stages.length - 1;
         const tone: Tone = last ? (passed && s === "graded" ? "pass" : "fail") : "neutral";
@@ -152,7 +152,7 @@ export function CodeViewer({ code, maxH = "max-h-[560px]" }: { code: string; max
   const lines = code.split("\n");
   return (
     <div className={`overflow-auto border border-border bg-secondary ${maxH}`}>
-      <pre className="font-mono text-[12.5px] leading-[1.55]">
+      <pre className="font-mono text-[12.5px] sm:text-sm sm:leading-6 leading-[1.55]">
         {lines.map((l, i) => (
           <div key={i} className="grid grid-cols-[3.25rem_minmax(0,1fr)]">
             <span className="select-none border-r border-border pr-2 text-right text-muted-foreground tabular">{i + 1}</span>
@@ -168,11 +168,11 @@ export function MutantDiffBlock({ diff }: { diff: { file: string; function: stri
   const ctx = (s: string) => (s ? s.split("\n") : []);
   return (
     <div className="border border-border">
-      <div className="flex flex-wrap justify-between gap-2 border-b border-border bg-secondary px-3 py-1.5 font-mono text-[11px] text-ink-2">
+      <div className="flex flex-wrap justify-between gap-2 border-b border-border bg-secondary px-3 py-1.5 font-mono text-[11.5px] sm:text-[13px] text-ink-2">
         <span className="min-w-0 truncate">{diff.file}</span>
         <span>{diff.mutant_id}</span>
       </div>
-      <pre className="overflow-x-auto bg-card py-2 font-mono text-[12px] leading-[1.6]">
+      <pre className="overflow-x-auto bg-card py-2 font-mono text-[12.5px] sm:text-sm sm:leading-6 leading-[1.6]">
         <div className="px-3 text-muted-foreground">@@ {diff.function} @@</div>
         {ctx(diff.context_above).map((l, i) => <div key={`a${i}`} className="whitespace-pre px-3 text-ink-2">{"  "}{l}</div>)}
         {diff.before.split("\n").map((l, i) => <div key={`b${i}`} className="whitespace-pre bg-fail-soft px-3 text-fail">- {l}</div>)}
@@ -187,10 +187,10 @@ export function SeedMatrix({ perSeed, graded }: { perSeed: Record<string, number
   const arms = ["base", "prompted", "ck12", "e2"] as const;
   return (
     <div className="overflow-x-auto">
-      <table className="w-full border-collapse font-mono text-[11px] tabular sm:min-w-[340px]">
+      <table className="w-full border-collapse font-mono text-[11.5px] sm:text-[13px] tabular sm:min-w-[340px]">
         <thead>
           <tr className="text-muted-foreground">
-            <th className="border-b border-border py-1.5 pr-2 text-left font-normal">arm</th>
+            <th className="border-b border-border py-2.5 pr-3 text-left font-normal">arm</th>
             {[0, 1, 2].map((s) => <th key={s} className="border-b border-border px-1.5 py-1 text-left font-normal sm:px-1 sm:py-1.5">s{s}</th>)}
           </tr>
         </thead>
