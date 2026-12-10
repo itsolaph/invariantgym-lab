@@ -65,10 +65,10 @@ export interface Summary {
   defaultSplit: {
     targets: number;
     episodesPerArm: number;
-    arms: Record<string, { kill: MeanSeeds; valid?: MeanSeeds; compile?: MeanSeeds }>;
-    paired: Record<string, { diff_pp: number; ci95: number[]; contracts_better: number; contracts_worse: number }>;
+    arms: Record<string, { kill: MeanSeeds; valid?: MeanSeeds; compile?: MeanSeeds; first_turn_valid?: MeanSeeds }>;
+    paired: Record<string, { diff_pp: number; ci95: number[]; contracts_better: number; contracts_worse: number; [k: string]: unknown }>;
   };
-  stageF: { totalTargets: number; allTargets: StageFBlock; thirdParty: StageFBlock };
+  stageF: { totalTargets: number; allTargets: StageFBlock; thirdParty: StageFBlock; [k: string]: unknown };
   retrains: {
     runs: { name: string; killS0: number; validS0: number; compileS0: number; kill3Seed: number | null }[];
     meanAllFourS0: number;

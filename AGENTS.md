@@ -30,5 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- Showcase data lives in src/lib/showcase-data.ts as static constants; why: public, no backend, figures come from fixed eval snapshots.
-- Each tab is its own route (/, /eval, /writeup) with nav in src/components/SiteHeader.tsx; why: shareable URLs per section.
+- Data comes from demo/lovable_data.json on GitHub, fetched on mount by IgDataProvider (src/lib/ig-data.tsx); src/lib/ig-fallback.ts embeds meta, summary and 3 hero examples for first paint; why: one verified source, no blank screen.
+- Never hand-type result numbers in components when the JSON has them; why: zero fake numbers.
+- Each tab is its own route (/, /explorer, /diffs, /reproduce) with nav in src/components/SiteHeader.tsx; why: shareable URLs per section.
+- Charts are HTML/CSS rows (src/components/ig-ui.tsx), not SVG; why: sharp labels on mobile.

@@ -10,33 +10,63 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DiffsRouteImport } from './routes/diffs'
+import { Route as ExplorerRouteImport } from './routes/explorer'
+import { Route as ReproduceRouteImport } from './routes/reproduce'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DiffsRoute = DiffsRouteImport.update({
+  id: '/diffs',
+  path: '/diffs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExplorerRoute = ExplorerRouteImport.update({
+  id: '/explorer',
+  path: '/explorer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReproduceRoute = ReproduceRouteImport.update({
+  id: '/reproduce',
+  path: '/reproduce',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/diffs': typeof DiffsRoute
+  '/explorer': typeof ExplorerRoute
+  '/reproduce': typeof ReproduceRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/diffs': typeof DiffsRoute
+  '/explorer': typeof ExplorerRoute
+  '/reproduce': typeof ReproduceRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/diffs': typeof DiffsRoute
+  '/explorer': typeof ExplorerRoute
+  '/reproduce': typeof ReproduceRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/diffs' | '/explorer' | '/reproduce'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/diffs' | '/explorer' | '/reproduce'
+  id: '__root__' | '/' | '/diffs' | '/explorer' | '/reproduce'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DiffsRoute: typeof DiffsRoute
+  ExplorerRoute: typeof ExplorerRoute
+  ReproduceRoute: typeof ReproduceRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +78,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/diffs': {
+      id: '/diffs'
+      path: '/diffs'
+      fullPath: '/diffs'
+      preLoaderRoute: typeof DiffsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/explorer': {
+      id: '/explorer'
+      path: '/explorer'
+      fullPath: '/explorer'
+      preLoaderRoute: typeof ExplorerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reproduce': {
+      id: '/reproduce'
+      path: '/reproduce'
+      fullPath: '/reproduce'
+      preLoaderRoute: typeof ReproduceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DiffsRoute: DiffsRoute,
+  ExplorerRoute: ExplorerRoute,
+  ReproduceRoute: ReproduceRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
