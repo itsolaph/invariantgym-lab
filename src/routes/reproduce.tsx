@@ -32,14 +32,14 @@ function Reproduce() {
   const [calls, setCalls] = useState(10_000);
   const [price, setPrice] = useState(0.5);
   const sv = promptSavings(calls, price, m.promptTokensSaved);
-  const platforms: [string, string, string?][] = [
-    ["Team Lead", m.teamLead, m.xPost],
-    ["Halo 1.3.0", "Competition harness and ft-gemma track tooling", m.forkRepo],
-    ["White Circle", "4-policy hollow-test audit as an RL reward guard + 25 SMPO clean-vs-hollow pairs"],
-    ["Nebius AI Cloud & Token Factory", "H200 SMPO training, Gate 1, Qwen3-30B-A3B / DeepSeek probes"],
-    ["OpenRouter", "Qwen3-Coder teacher rollouts, calibration suites, thinking probe"],
-    ["Hugging Face", "Jobs, Hub adapter + dataset hosting, static Writeup Space", m.writeupSpace],
-    ["Lovable", "This public interactive mutation-kill & trajectory explorer workbench"],
+  const platforms: [string, string, string][] = [
+    ["Team Lead", m.teamLead, "https://github.com/itsolaph/halo/tree/work"],
+    ["Halo 1.3.0", "Competition harness and ft-gemma track tooling", "https://github.com/whitecircle/halo"],
+    ["White Circle", "4-policy hollow-test audit as an RL reward guard + 25 SMPO clean-vs-hollow pairs", "https://whitecircle.ai"],
+    ["Nebius AI Cloud & Token Factory", "H200 SMPO training, Gate 1, Qwen3-30B-A3B / DeepSeek probes", "https://nebius.com"],
+    ["OpenRouter", "Qwen3-Coder teacher rollouts, calibration suites, thinking probe", "https://openrouter.ai"],
+    ["Hugging Face", "Jobs, Hub adapter + dataset hosting, static Writeup Space", "https://huggingface.co/spaces/olaphlol/invariantgym-writeup"],
+    ["Lovable", "This public interactive mutation-kill & trajectory explorer workbench", "https://lovable.dev"],
   ];
   const links: [string, string][] = [
     ["Writeup Space", m.writeupSpace],
@@ -68,11 +68,11 @@ function Reproduce() {
       <div className="grid gap-6 lg:grid-cols-2">
         <Panel title="Prompt-overhead calculator" meta={`${m.promptTokensSaved.toLocaleString()} tok/call saved`}>
           <div className="space-y-4">
-            <label className="block">
+            <label className="block select-none">
               <span className="flex justify-between text-sm"><span>Test-generation calls / month</span><b className="font-mono tabular">{calls.toLocaleString()}</b></span>
               <input type="range" min={100} max={100_000} step={100} value={calls} onChange={(e) => setCalls(Number(e.target.value))} className="mt-2 w-full accent-foreground" />
             </label>
-            <label className="block">
+            <label className="block select-none">
               <span className="flex justify-between text-sm"><span>Input price per 1M tokens</span><b className="font-mono tabular">${price.toFixed(2)}</b></span>
               <input type="range" min={0.05} max={2} step={0.05} value={price} onChange={(e) => setPrice(Number(e.target.value))} className="mt-2 w-full accent-foreground" />
             </label>
@@ -102,9 +102,11 @@ function Reproduce() {
             <tbody>
               {platforms.map(([n, r, href]) => (
                 <tr key={n}>
-                  <td className="w-56 border-b border-border py-2 pr-3 align-top font-semibold">{n}</td>
+                  <td className="w-56 border-b border-border py-2 pr-3 align-top font-semibold">
+                    <a href={href} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">{n}</a>
+                  </td>
                   <td className="border-b border-border py-2 pr-3 text-ink-2">{r}</td>
-                  <td className="border-b border-border py-2 text-right">{href ? <a href={href} target="_blank" rel="noreferrer" className="font-mono text-xs underline underline-offset-2">open ↗</a> : null}</td>
+                  <td className="border-b border-border py-2 text-right"><a href={href} target="_blank" rel="noopener noreferrer" className="select-none font-mono text-xs underline underline-offset-2">open ↗</a></td>
                 </tr>
               ))}
             </tbody>
@@ -112,7 +114,7 @@ function Reproduce() {
         </div>
         <div className="mt-4 flex flex-wrap gap-2">
           {links.map(([l, u]) => (
-            <a key={l} href={u} target="_blank" rel="noreferrer" className="border border-border bg-secondary px-2.5 py-1 font-mono text-xs hover:border-foreground">{l} ↗</a>
+            <a key={l} href={u} target="_blank" rel="noopener noreferrer" className="select-none border border-border bg-secondary px-2.5 py-1 font-mono text-xs hover:border-foreground">{l} ↗</a>
           ))}
         </div>
       </Panel>

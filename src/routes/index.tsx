@@ -31,7 +31,6 @@ function Report() {
     <div className="space-y-10">
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
         <div className="min-w-0 space-y-5">
-          <p className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">White Circle Halo · {data.meta.baseModel}</p>
           <h1 className="text-3xl font-bold leading-[1.05] sm:text-[44px]">Gemma 4 26B-A4B catches more injected Solidity bugs via self-distillation + SMPO</h1>
           <p className="max-w-xl text-[15px] leading-relaxed text-ink-2">
             The model writes Foundry invariant suites; Gambit injects mutants into the contract and the suite earns credit only for mutants its tests actually fail on.
@@ -52,7 +51,7 @@ function Report() {
             ))}
           </div>
           <p className="font-mono text-[11px] text-muted-foreground">
-            Team lead {data.meta.teamLead} · rank-128 stacked LoRA (ck12 SFT self-distill + e2_ep1 SMPO) · ~${data.meta.totalSpendUsd} compute
+            {data.meta.baseModel} · team lead {data.meta.teamLead} · rank-128 stacked LoRA (ck12 SFT self-distill + e2_ep1 SMPO) · ~${data.meta.totalSpendUsd} compute
           </p>
         </div>
         <HeroDiffCard />
@@ -83,7 +82,7 @@ function HeroDiffCard() {
             type="button"
             aria-pressed={sel === h.id}
             onClick={() => setSel(h.id)}
-            className={`border px-2.5 py-1 font-mono text-[11px] ${sel === h.id ? "border-foreground bg-foreground text-background" : "border-border bg-card text-ink-2 hover:border-foreground"}`}
+            className={`select-none border px-2.5 py-1 font-mono text-[11px] ${sel === h.id ? "border-foreground bg-foreground text-background" : "border-border bg-card text-ink-2 hover:border-foreground"}`}
           >
             {h.label}
           </button>
@@ -287,19 +286,19 @@ function Retention({ s }: { s: Summary }) {
         ]}
       />
       <div className="mt-4 overflow-x-auto">
-        <table className="w-full min-w-[380px] border-collapse font-mono text-xs tabular">
+        <table className="w-full border-collapse font-mono text-[11px] tabular sm:min-w-[380px] sm:text-xs">
           <thead>
             <tr className="text-left text-muted-foreground">
-              {["benchmark", "base", "e2_ep1", "Δ"].map((h) => <th key={h} className="border-b border-border py-2 pr-3 font-normal">{h}</th>)}
+              {["benchmark", "base", "e2_ep1", "Δ"].map((h) => <th key={h} className="border-b border-border py-2 pr-1.5 font-normal sm:pr-3">{h}</th>)}
             </tr>
           </thead>
           <tbody>
             {rows.map((r) => (
               <tr key={r.bench}>
-                <td className="border-b border-border py-2 pr-3">{r.bench}</td>
-                <td className="border-b border-border py-2 pr-3">{r.base.toFixed(2)}%</td>
-                <td className="border-b border-border py-2 pr-3">{r.e2_ep1.toFixed(2)}%</td>
-                <td className="border-b border-border py-2 pr-3">
+                <td className="border-b border-border py-2 pr-1.5 sm:pr-3">{r.bench}</td>
+                <td className="border-b border-border py-2 pr-1.5 sm:pr-3">{r.base.toFixed(2)}%</td>
+                <td className="border-b border-border py-2 pr-1.5 sm:pr-3">{r.e2_ep1.toFixed(2)}%</td>
+                <td className="border-b border-border py-2 pr-1.5 sm:pr-3">
                   <Chip tone={r.diff < -1 ? "fail" : r.diff > 0 ? "pass" : "neutral"}>
                     {r.diff > 0 ? "+" : ""}
                     {r.diff.toFixed(2)} pp
@@ -338,7 +337,7 @@ function WhiteCircleStrip({ s }: { s: Summary }) {
         </ol>
         <div className="grid grid-cols-2 border-l border-t border-border sm:grid-cols-5">
           {stages.map(([v, l, c], i) => (
-            <div key={l} className="border-b border-r border-border p-3">
+            <div key={l} className="border-b border-r border-border p-3 last:odd:col-span-2 sm:last:odd:col-span-1">
               <div className={`font-mono text-2xl font-semibold tabular ${c}`}>{v}</div>
               <div className="text-[11px] leading-snug text-ink-2">{i > 0 && i < 4 ? "→ " : ""}{l}</div>
             </div>

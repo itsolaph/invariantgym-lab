@@ -81,7 +81,12 @@ function Explorer() {
   const families = useMemo(() => [...new Set(data.contracts.map((c) => c.fam))].sort(), [data.contracts]);
   const rows = useMemo(() => filterContracts(data.contracts, { split, fam, outcome, sort, q }), [data.contracts, split, fam, outcome, sort, q]);
   const k = computeKpis(rows);
-  const [open, setOpen] = useState<ContractRow | null>(null);
+  const [picked, setPicked] = useState<ContractRow | null>(null);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const setOpen = (c: ContractRow | null) => {
+    if (c) setPicked(c);
+    setDrawerOpen(c !== null);
+  };
   const workedIds = new Set(data.workedExamples.map((w) => w.id));
   const nE = data.contracts.filter((c) => c.sp === "stageE").length;
   const nF = data.contracts.length - nE;
@@ -105,7 +110,7 @@ function Explorer() {
       <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-[auto_1fr_1fr_1fr_1.3fr]">
         <div role="group" aria-label="Split" className="flex flex-wrap border border-border">
           {SPLITS.map((s) => (
-            <button key={s} type="button" aria-pressed={split === s} onClick={() => set({ split: s })} className={`px-2.5 py-1.5 font-mono text-xs ${split === s ? "bg-foreground text-background" : "text-ink-2 hover:bg-secondary"}`}>
+            <button key={s} type="button"  aria-pressed={split === s} onClick={() => set({ split: s })} className={`select-none px-2.5 py-1.5 font-mono text-xs ${split === s ? "bg-foreground text-background" : "text-ink-2 hover:bg-secondary"}`}>
               {s === "all" ? `All ${data.contracts.length}` : s === "stageE" ? `Stage E (${nE})` : `Stage F Real (${nF})`}
             </button>
           ))}
@@ -136,14 +141,42 @@ function Explorer() {
           ["W/L/T vs Base", `${k.vsBase.w}/${k.vsBase.l}/${k.vsBase.t}`, ""],
           ["W/L/T vs Prompted", `${k.vsPrompted.w}/${k.vsPrompted.l}/${k.vsPrompted.t}`, ""],
         ].map(([l, v, c]) => (
-          <div key={l} className="border-b border-r border-border bg-secondary p-2.5">
+          <div key={l} className="border-b border-r border-border bg-secondary p-2.5 last:odd:col-span-2 sm:last:odd:col-span-1">
             <div className="text-[10px] uppercase tracking-wide text-muted-foreground">{l}</div>
             <div className={`text-lg ${c}`}>{v}</div>
           </div>
         ))}
       </div>
 
-      <div className="overflow-x-auto border border-border">
+      <ul className="divide-y divide-border border border-border sm:hidden">
+        {rows.length === 0 ? (
+          <li className="p-4 text-center text-sm text-muted-foreground">No contracts match these filters.</li>
+        ) : (
+          rows.map((c) => {
+            const dB = c.e2.m - c.base.m;
+            return (
+              <li key={c.id}>
+                <button type="button" onClick={() => setOpen(c)} className="block w-full select-none p-3 text-left hover:bg-secondary">
+                  <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-2">
+                    <div className="min-w-0">
+                      <div className="truncate font-mono text-xs font-medium">{c.id}{workedIds.has(c.id) ? " ★" : ""}</div>
+                      <div className="mt-0.5 font-mono text-[10px] text-muted-foreground">{c.fam} · {c.sp === "stageE" ? "Stage E" : "Stage F"}</div>
+                    </div>
+                    <Chip tone={dB > 0 ? "pass" : dB < 0 ? "fail" : "neutral"}>Δ {dB > 0 ? "+" : ""}{dB.toFixed(1)}</Chip>
+                  </div>
+                  <div className="mt-2 grid grid-cols-3 gap-1 font-mono text-[11px] tabular">
+                    <span><span className="text-muted-foreground">Base </span>{c.base.m.toFixed(1)}</span>
+                    <span><span className="text-muted-foreground">Prompt </span>{c.prompted.m.toFixed(1)}</span>
+                    <span className="font-semibold"><span className="font-normal text-muted-foreground">e2 </span>{c.e2.m.toFixed(1)}</span>
+                  </div>
+                </button>
+              </li>
+            );
+          })
+        )}
+      </ul>
+
+      <div className="hidden overflow-x-auto border border-border sm:block">
         <table className="w-full min-w-[820px] border-collapse font-mono text-xs tabular">
           <thead className="bg-secondary text-left text-muted-foreground">
             <tr>
@@ -184,9 +217,9 @@ function Explorer() {
       </div>
       <p className="font-mono text-[11px] text-muted-foreground">★ = one of the 8 worked examples with full generated suites.</p>
 
-      <Sheet open={open !== null} onOpenChange={(o) => !o && setOpen(null)}>
+      <Sheet open={drawerOpen} onOpenChange={setDrawerOpen}>
         <SheetContent className="w-full overflow-y-auto sm:max-w-lg">
-          {open ? <Drawer c={open} worked={workedIds.has(open.id)} /> : null}
+          {picked ? <Drawer c={picked} worked={workedIds.has(picked.id)} onClose={() => setDrawerOpen(false)} /> : null}
         </SheetContent>
       </Sheet>
     </div>
@@ -200,10 +233,15 @@ function Delta({ v }: { v: number }) {
   return <td className={`border-b border-border px-2 py-1.5 ${v > 0 ? "text-pass" : v < 0 ? "text-fail" : "text-muted-foreground"}`}>{v > 0 ? "+" : ""}{v.toFixed(1)}</td>;
 }
 
-function Drawer({ c, worked }: { c: ContractRow; worked: boolean }) {
+function Drawer({ c, worked, onClose }: { c: ContractRow; worked: boolean; onClose: () => void }) {
   const arms: [string, GemmaCell][] = [["Base", c.base], ["Prompted", c.prompted], ["ck12 SFT", c.ck12], ["e2_ep1 SMPO", c.e2]];
   return (
     <div className="space-y-5">
+      <div className="flex justify-end pr-8">
+        <button type="button" onClick={onClose} className="relative z-10 select-none border border-border bg-card px-2.5 py-1 font-mono text-xs hover:border-foreground">
+          Close
+        </button>
+      </div>
       <SheetHeader>
         <SheetTitle className="break-all font-mono text-base">{c.id}</SheetTitle>
         <SheetDescription className="font-mono text-xs">

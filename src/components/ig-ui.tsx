@@ -35,7 +35,7 @@ export function Segmented<T extends string>({ value, options, onChange, label }:
           type="button"
           aria-pressed={value === o.value}
           onClick={() => onChange(o.value)}
-          className={`px-3 py-1.5 font-mono text-xs ${value === o.value ? "bg-foreground text-background" : "text-ink-2 hover:bg-secondary"}`}
+          className={`select-none px-3 py-1.5 font-mono text-xs ${value === o.value ? "bg-foreground text-background" : "text-ink-2 hover:bg-secondary"}`}
         >
           {o.label}
         </button>
@@ -55,7 +55,7 @@ export function CopyButton({ text, label = "Copy" }: { text: string; label?: str
           setTimeout(() => setDone(false), 1400);
         });
       }}
-      className="shrink-0 border border-border bg-card px-2 py-1 font-mono text-[11px] text-ink-2 hover:border-foreground hover:text-foreground"
+      className="shrink-0 select-none border border-border bg-card px-2 py-1 font-mono text-[11px] text-ink-2 hover:border-foreground hover:text-foreground"
     >
       {done ? "Copied" : label}
     </button>
@@ -187,22 +187,25 @@ export function SeedMatrix({ perSeed, graded }: { perSeed: Record<string, number
   const arms = ["base", "prompted", "ck12", "e2"] as const;
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[340px] border-collapse font-mono text-[11px] tabular">
+      <table className="w-full border-collapse font-mono text-[11px] tabular sm:min-w-[340px]">
         <thead>
           <tr className="text-muted-foreground">
             <th className="border-b border-border py-1.5 pr-2 text-left font-normal">arm</th>
-            {[0, 1, 2].map((s) => <th key={s} className="border-b border-border px-1 py-1.5 text-left font-normal">s{s}</th>)}
+            {[0, 1, 2].map((s) => <th key={s} className="border-b border-border px-1.5 py-1 text-left font-normal sm:px-1 sm:py-1.5">s{s}</th>)}
           </tr>
         </thead>
         <tbody>
           {arms.map((a) => (
             <tr key={a}>
-              <td className={`border-b border-border py-1.5 pr-2 ${a === "e2" ? "font-semibold" : ""}`}>{ARM_META[a].label}</td>
+              <td className={`border-b border-border py-1 pr-1.5 sm:py-1.5 sm:pr-2 ${a === "e2" ? "font-semibold" : ""}`}>{ARM_META[a].label}</td>
               {[0, 1, 2].map((s) => {
                 const k = perSeed[a]?.[s] ?? 0;
                 return (
-                  <td key={s} className="border-b border-border px-1 py-1.5">
-                    <Chip tone={k > 0 ? "pass" : "fail"}>{k > 0 ? `[KILL] ${k}/${graded}` : `[FAIL] 0/${graded}`}</Chip>
+                  <td key={s} className="border-b border-border px-1.5 py-1 sm:px-1 sm:py-1.5">
+                    <Chip tone={k > 0 ? "pass" : "fail"}>
+                      <span className="hidden sm:inline">{k > 0 ? "[KILL]" : "[FAIL]"}&nbsp;</span>
+                      {k}/{graded}
+                    </Chip>
                   </td>
                 );
               })}

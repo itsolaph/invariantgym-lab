@@ -137,7 +137,7 @@ function RootComponent() {
       <main className="mx-auto w-full max-w-[1280px] px-4 py-8 sm:px-6">
         <Outlet />
       </main>
-      <footer className="mx-auto w-full max-w-[1280px] border-t border-border px-4 py-6 font-mono text-xs text-muted-foreground sm:px-6">
+      <footer className="mx-auto w-full max-w-[1280px] border-t border-border px-4 pt-6 pb-16 font-mono text-xs text-muted-foreground sm:px-6">
         InvariantGym Lab · White Circle Halo · ft-gemma · figures from demo/lovable_data.json
       </footer>
       </IgDataProvider>
