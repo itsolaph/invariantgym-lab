@@ -34,7 +34,7 @@ export function SiteHeader() {
                 key={t.to}
                 to={t.to}
                 activeOptions={{ exact: true }}
-                className="min-w-0 select-none border-b-2 border-transparent px-1 py-2 text-center text-sm text-ink-2 hover:text-foreground md:px-3 md:py-1.5"
+                className="min-w-0 select-none border-b-2 border-transparent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-foreground px-1 py-2 text-center text-sm text-ink-2 hover:text-foreground md:px-3 md:py-1.5"
                 activeProps={{ className: "!border-foreground !text-foreground font-medium" }}
               >
                 <span className="md:hidden">{t.short}</span>

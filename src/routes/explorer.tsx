@@ -81,11 +81,12 @@ function Explorer() {
   const families = useMemo(() => [...new Set(data.contracts.map((c) => c.fam))].sort(), [data.contracts]);
   const rows = useMemo(() => filterContracts(data.contracts, { split, fam, outcome, sort, q }), [data.contracts, split, fam, outcome, sort, q]);
   const k = computeKpis(rows);
-  const [picked, setPicked] = useState<ContractRow | null>(null);
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  // selected drives open/closed; lastShown keeps the content painted during the close animation
+  const [selected, setSelected] = useState<ContractRow | null>(null);
+  const [lastShown, setLastShown] = useState<ContractRow | null>(null);
   const setOpen = (c: ContractRow | null) => {
-    if (c) setPicked(c);
-    setDrawerOpen(c !== null);
+    if (c) setLastShown(c);
+    setSelected(c);
   };
   const workedIds = new Set(data.workedExamples.map((w) => w.id));
   const nE = data.contracts.filter((c) => c.sp === "stageE").length;
@@ -217,9 +218,9 @@ function Explorer() {
       </div>
       <p className="font-mono text-[11px] text-muted-foreground">★ = one of the 8 worked examples with full generated suites.</p>
 
-      <Sheet open={drawerOpen} onOpenChange={setDrawerOpen}>
-        <SheetContent className="w-full overflow-y-auto sm:max-w-lg">
-          {picked ? <Drawer c={picked} worked={workedIds.has(picked.id)} onClose={() => setDrawerOpen(false)} /> : null}
+      <Sheet open={selected !== null} onOpenChange={(o) => { if (!o) setSelected(null); }}>
+        <SheetContent hideClose className="w-full overflow-y-auto sm:max-w-lg">
+          {lastShown ? <Drawer c={lastShown} worked={workedIds.has(lastShown.id)} onClose={() => setSelected(null)} /> : null}
         </SheetContent>
       </Sheet>
     </div>
@@ -237,8 +238,8 @@ function Drawer({ c, worked, onClose }: { c: ContractRow; worked: boolean; onClo
   const arms: [string, GemmaCell][] = [["Base", c.base], ["Prompted", c.prompted], ["ck12 SFT", c.ck12], ["e2_ep1 SMPO", c.e2]];
   return (
     <div className="space-y-5">
-      <div className="flex justify-end pr-8">
-        <button type="button" onClick={onClose} className="relative z-10 select-none border border-border bg-card px-2.5 py-1 font-mono text-xs hover:border-foreground">
+      <div className="flex justify-end">
+        <button type="button" onClick={(e) => { e.stopPropagation(); onClose(); }} className="relative z-10 select-none border border-border bg-card px-2.5 py-1 font-mono text-xs hover:border-foreground">
           Close
         </button>
       </div>
